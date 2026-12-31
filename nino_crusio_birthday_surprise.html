@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Nino Crusio — Jan. 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate-blue: #6b88b3;
+      --slate-dark: #3f587d;
+      --slate-light: #e7eef8;
+      --rose-dusty: #e2b4bd;
+      --rose-deep: #b86c7e;
+      --cream-paper: #fbf7f2;
+      --ink: #25344b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Gingham patterns inspired by the reference scrapbook aesthetic */
+    .gingham-blue {
+      background-color: #dce6f5;
+      background-image:
+        linear-gradient(90deg, rgba(107, 136, 179, 0.34) 50%, transparent 50%),
+        linear-gradient(rgba(107, 136, 179, 0.34) 50%, transparent 50%);
+      background-size: 36px 36px;
+    }
+
+    .gingham-rose {
+      background-color: #f9ecef;
+      background-image:
+        linear-gradient(90deg, rgba(226, 180, 189, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(226, 180, 189, 0.45) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+
+    .paper-card {
+      background: #fffdf9;
+      box-shadow:
+        0 14px 34px rgba(37, 52, 75, 0.12),
+        0 2px 6px rgba(37, 52, 75, 0.06),
+        inset 0 0 0 1px rgba(107, 136, 179, 0.18);
+    }
+
+    .scrap-shadow {
+      filter: drop-shadow(0 10px 16px rgba(37, 52, 75, 0.16));
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scaleX(1); }
+      50% { transform: translateY(-8px) rotate(8deg) scaleX(0.86); }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+      50% { transform: scale(1.12, 0.92) rotate(3deg); opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-float { animation: floatSlow 4.2s ease-in-out infinite; }
+    .animate-flutter { animation: flutter 2.8s ease-in-out infinite; }
+    .flame-active {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.32s ease-in-out infinite;
+    }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Envelope flap animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(170deg);
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      pointer-events: none;
+      z-index: 60;
+      border-radius: 3px;
+      animation: confettiFall var(--dur, 2.4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--rot, 540deg));
+        opacity: 0;
+      }
+    }
+
+    .petal-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      animation: petalFly 1.15s ease-out forwards;
+    }
+
+    @keyframes petalFly {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Scrapbook Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#fffdf9]/95 backdrop-blur border-b-2 border-[#6b88b3]/25 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="flex items-center gap-2 text-left group focus:outline-none"
+      >
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#dce6f5] border border-[#6b88b3]/40 text-[#3f587d] font-bold text-sm group-hover:scale-105 transition">
+          1/1
+        </span>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base text-[#2b4263] block leading-tight">
+            Nino Crusio
+          </span>
+          <span class="text-[11px] text-[#8d5c69] font-medium block leading-tight">
+            Jan. 1 Birthday Scrapbook
+          </span>
+        </div>
+      </button>
+
+      <nav aria-label="Birthday sections" class="flex flex-wrap items-center gap-1 sm:gap-1.5">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+          Happy Birthday
+        </button>
+        <button data-nav="hub" onclick="navigateTo('hub')" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+          Your Surprise
+        </button>
+        <button data-nav="letters" onclick="navigateTo('letters')" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+          Letters (5)
+        </button>
+        <button data-nav="flowers" onclick="navigateTo('flowers')" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+          Flowers
+        </button>
+        <button data-nav="cake" onclick="navigateTo('cake')" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+          Cake
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Message Banner (replaces alert()) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+    <div class="px-4 py-2.5 rounded-full bg-[#2b4263] text-white text-sm font-medium shadow-lg border border-white/25">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- 1. HOME / HAPPY BIRTHDAY -->
+    <section id="view-home" class="view-section animate-pop">
+      <div class="paper-card rounded-3xl overflow-hidden border-2 border-[#6b88b3]/30">
+        <div class="gingham-blue px-5 sm:px-10 py-8 sm:py-12 relative">
+          <!-- Decorative corner ribbon -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fffdf9] border-2 border-[#e2b4bd] text-[#8d4c5e] font-bold text-xs sm:text-sm shadow-sm">
+              <span>✦</span> Jan. 1 Edition
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-[#2b4263] text-[#fbf7f2] text-xs font-semibold tracking-wide">
+              New Year · New Chapter
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left: Cat with party hat & paw prints -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+              <div class="relative w-64 sm:w-72 animate-float scrap-shadow">
+                <!-- Cute Party Hat Cat SVG -->
+                <svg viewBox="0 0 300 280" class="w-full h-auto" role="img" aria-label="Cute cat wearing a blue party hat">
+                  <!-- Party hat -->
+                  <path d="M150 14 L196 108 L104 108 Z" fill="#6b88b3" stroke="#2b4263" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M150 14 L168 108 L132 108 Z" fill="#9eb8dc" opacity="0.65" />
+                  <ellipse cx="150" cy="108" rx="50" ry="11" fill="#f7dfe4" stroke="#2b4263" stroke-width="4" />
+                  <circle cx="150" cy="14" r="12" fill="#e2b4bd" stroke="#2b4263" stroke-width="4" />
+                  <!-- Cat ears -->
+                  <path d="M62 128 L48 64 L106 96 Z" fill="#fffdf9" stroke="#2b4263" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M238 128 L252 64 L194 96 Z" fill="#fffdf9" stroke="#2b4263" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M67 118 L59 80 L96 99 Z" fill="#f2c4ce" />
+                  <path d="M233 118 L241 80 L204 99 Z" fill="#f2c4ce" />
+                  <!-- Cat head -->
+                  <ellipse cx="150" cy="176" rx="96" ry="78" fill="#fffdf9" stroke="#2b4263" stroke-width="5" />
+                  <!-- Soft tabby patches -->
+                  <path d="M74 152 Q100 132 118 158 Q96 175 74 152 Z" fill="#dce6f5" />
+                  <path d="M226 152 Q200 132 182 158 Q204 175 226 152 Z" fill="#f7dfe4" />
+                  <!-- Eyes -->
+                  <circle cx="112" cy="168" r="13" fill="#2b4263" />
+                  <circle cx="188" cy="168" r="13" fill="#2b4263" />
+                  <circle cx="108" cy="163" r="4.5" fill="#ffffff" />
+                  <circle cx="184" cy="163" r="4.5" fill="#ffffff" />
+                  <!-- Blush -->
+                  <ellipse cx="86" cy="190" rx="14" ry="8" fill="#e2b4bd" opacity="0.7" />
+                  <ellipse cx="214" cy="190" rx="14" ry="8" fill="#e2b4bd" opacity="0.7" />
+                  <!-- Nose & smile -->
+                  <path d="M142 184 L158 184 L150 194 Z" fill="#c97b8e" />
+                  <path d="M150 194 Q136 210 124 200" fill="none" stroke="#2b4263" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M150 194 Q164 210 176 200" fill="none" stroke="#2b4263" stroke-width="4.5" stroke-linecap="round" />
+                  <!-- Whiskers -->
+                  <g stroke="#2b4263" stroke-width="3.5" stroke-linecap="round">
+                    <line x1="34" y1="176" x2="72" y2="180" />
+                    <line x1="30" y1="196" x2="70" y2="196" />
+                    <line x1="266" y1="176" x2="228" y2="180" />
+                    <line x1="270" y1="196" x2="230" y2="196" />
+                  </g>
+                </svg>
+
+                <!-- Floating paw badge -->
+                <span class="absolute -bottom-2 right-2 px-3 py-1 rounded-full bg-[#fffdf9] border-2 border-[#6b88b3] text-xs font-bold text-[#2b4263] shadow">
+                  🐾 meow!
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: Heading + Gift Box + Open me CTA -->
+            <div class="lg:col-span-7 text-center lg:text-left bg-[#fffdf9]/95 rounded-3xl p-6 sm:p-8 border-2 border-[#6b88b3]/25 shadow-md">
+              <p class="font-hand text-2xl sm:text-3xl text-[#b86c7e] mb-1">
+                A little scrapbook made just for you
+              </p>
+              <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#25344b] tracking-tight leading-tight">
+                Happy Birthday <span class="text-[#3f587d]">Nino Crusio</span>
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-[#495d7a] max-w-xl mx-auto lg:mx-0">
+                Cheers to January 1st! Inside this little keepsake box are <strong>5 letters</strong>, a bouquet of <strong>flowers</strong>, and a <strong>birthday cake</strong> with a spinning vinyl surprise.
+              </p>
+
+              <!-- Gift Box Visual + Open Me Button -->
+              <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                  <!-- Floating Balloons behind box -->
+                  <svg viewBox="0 0 180 180" class="w-full h-full scrap-shadow" aria-hidden="true">
+                    <ellipse cx="38" cy="48" rx="18" ry="23" fill="#6b88b3" />
+                    <path d="M38 71 Q34 98 42 126" fill="none" stroke="#6b88b3" stroke-width="2" />
+                    <ellipse cx="144" cy="44" rx="17" ry="22" fill="#e2b4bd" />
+                    <path d="M144 66 Q148 94 140 124" fill="none" stroke="#b86c7e" stroke-width="2" />
+                    <!-- Gift Box -->
+                    <rect x="44" y="96" width="92" height="66" rx="8" fill="#dce6f5" stroke="#2b4263" stroke-width="3.5" />
+                    <rect x="83" y="96" width="14" height="66" fill="#6b88b3" />
+                    <rect x="38" y="82" width="104" height="20" rx="6" fill="#f7dfe4" stroke="#2b4263" stroke-width="3.5" />
+                    <rect x="83" y="82" width="14" height="20" fill="#b86c7e" />
+                    <!-- Bow -->
+                    <path d="M90 82 Q64 56 54 74 Q64 88 90 82 Z" fill="#6b88b3" stroke="#2b4263" stroke-width="3" />
+                    <path d="M90 82 Q116 56 126 74 Q116 88 90 82 Z" fill="#6b88b3" stroke="#2b4263" stroke-width="3" />
+                    <circle cx="90" cy="82" r="8" fill="#e2b4bd" stroke="#2b4263" stroke-width="3" />
+                  </svg>
+                </div>
+
+                <div class="flex flex-col items-center sm:items-start gap-3">
+                  <button
+                    type="button"
+                    onclick="openSurpriseHub()"
+                    class="px-8 py-3.5 rounded-full bg-[#3f587d] hover:bg-[#2b4263] active:scale-95 text-white font-bold text-base sm:text-lg shadow-lg border-2 border-[#2b4263] transition flex items-center gap-2.5"
+                  >
+                    <span>Open me</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <span class="text-xs text-[#647896]">
+                    Includes 5 editable letters, flowers &amp; cake
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. YOUR SURPRISE HUB -->
+    <section id="view-hub" class="view-section hidden animate-pop">
+      <div class="paper-card rounded-3xl overflow-hidden border-2 border-[#6b88b3]/30">
+        <div class="gingham-blue px-5 sm:px-10 py-8 sm:py-12">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button
+              type="button"
+              onclick="navigateTo('home')"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#fffdf9] border-2 border-[#6b88b3]/40 text-[#2b4263] font-semibold text-sm hover:bg-[#eef3fa] transition"
+            >
+              ← Back Home
+            </button>
+            <span class="px-3.5 py-1 rounded-full bg-[#fffdf9]/90 text-[#8d4c5e] border border-[#e2b4bd] text-xs font-bold">
+              Nino Crusio · Jan. 1
+            </span>
+          </div>
+
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25344b] bg-[#fffdf9]/90 inline-block px-6 py-2 rounded-2xl border-2 border-[#6b88b3]/25 shadow-sm">
+              A Birthday Surprise Just for You!
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-[#2b4263] font-medium">
+              Tap a gingham heart to open your letters, flowers, or cake.
+            </p>
+          </div>
+
+          <!-- 3 Gingham Heart Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Letters Heart Card -->
+            <button
+              type="button"
+              onclick="navigateTo('letters')"
+              class="group bg-[#fffdf9] rounded-3xl p-6 border-2 border-[#6b88b3]/30 hover:border-[#3f587d] shadow-md hover:-translate-y-1 transition flex flex-col items-center text-center"
+            >
+              <div class="w-36 h-32 flex items-center justify-center scrap-shadow group-hover:scale-105 transition">
+                <svg viewBox="0 0 160 140" class="w-full h-full">
+                  <path d="M80 130 C20 92 6 54 32 28 C52 8 74 22 80 38 C86 22 108 8 128 28 C154 54 140 92 80 130 Z" fill="#f7dfe4" stroke="#b86c7e" stroke-width="4" />
+                  <rect x="46" y="50" width="68" height="44" rx="6" fill="#fffdf9" stroke="#2b4263" stroke-width="3" />
+                  <path d="M46 54 L80 78 L114 54" fill="none" stroke="#6b88b3" stroke-width="3.5" />
+                </svg>
+              </div>
+              <span class="mt-3 px-5 py-2 rounded-full bg-[#3f587d] text-white font-bold text-sm sm:text-base shadow">
+                Letters (5)
+              </span>
+              <span class="mt-2 text-xs text-[#596e8c]">5 personal notes with wax seals</span>
+            </button>
+
+            <!-- Flowers Heart Card -->
+            <button
+              type="button"
+              onclick="navigateTo('flowers')"
+              class="group bg-[#fffdf9] rounded-3xl p-6 border-2 border-[#e2b4bd] hover:border-[#b86c7e] shadow-md hover:-translate-y-1 transition flex flex-col items-center text-center"
+            >
+              <div class="w-36 h-32 flex items-center justify-center scrap-shadow group-hover:scale-105 transition">
+                <svg viewBox="0 0 160 140" class="w-full h-full">
+                  <path d="M80 130 C20 92 6 54 32 28 C52 8 74 22 80 38 C86 22 108 8 128 28 C154 54 140 92 80 130 Z" fill="#dce6f5" stroke="#6b88b3" stroke-width="4" />
+                  <circle cx="64" cy="60" r="14" fill="#f2c4ce" stroke="#b86c7e" stroke-width="2.5" />
+                  <circle cx="96" cy="58" r="14" fill="#fffdf9" stroke="#6b88b3" stroke-width="2.5" />
+                  <circle cx="80" cy="46" r="14" fill="#e2b4bd" stroke="#b86c7e" stroke-width="2.5" />
+                  <path d="M64 78 L96 78 L88 106 L72 106 Z" fill="#6b88b3" stroke="#2b4263" stroke-width="2.5" />
+                </svg>
+              </div>
+              <span class="mt-3 px-5 py-2 rounded-full bg-[#b86c7e] text-white font-bold text-sm sm:text-base shadow">
+                Flowers
+              </span>
+              <span class="mt-2 text-xs text-[#596e8c]">Blush &amp; blue bouquet + butterflies</span>
+            </button>
+
+            <!-- Cake Heart Card -->
+            <button
+              type="button"
+              onclick="navigateTo('cake')"
+              class="group bg-[#fffdf9] rounded-3xl p-6 border-2 border-[#6b88b3]/30 hover:border-[#3f587d] shadow-md hover:-translate-y-1 transition flex flex-col items-center text-center"
+            >
+              <div class="w-36 h-32 flex items-center justify-center scrap-shadow group-hover:scale-105 transition">
+                <svg viewBox="0 0 160 140" class="w-full h-full">
+                  <path d="M80 130 C20 92 6 54 32 28 C52 8 74 22 80 38 C86 22 108 8 128 28 C154 54 140 92 80 130 Z" fill="#f7dfe4" stroke="#b86c7e" stroke-width="4" />
+                  <rect x="46" y="68" width="68" height="36" rx="8" fill="#dce6f5" stroke="#2b4263" stroke-width="3" />
+                  <path d="M46 76 Q63 88 80 76 Q97 88 114 76" fill="none" stroke="#b86c7e" stroke-width="4" stroke-linecap="round" />
+                  <line x1="80" y1="48" x2="80" y2="68" stroke="#2b4263" stroke-width="4" />
+                  <circle cx="80" cy="43" r="6" fill="#f6c453" />
+                </svg>
+              </div>
+                <span class="mt-3 px-5 py-2 rounded-full bg-[#3f587d] text-white font-bold text-sm sm:text-base shadow">
+                  Cake
+                </span>
+                <span class="mt-2 text-xs text-[#596e8c]">Blow out the candles &amp; make a wish</span>
+            </button>
+          </div>
+
+          <!-- Quick-Jump Strip for All 5 Letters -->
+          <div class="mt-8 bg-[#fffdf9]/95 rounded-2xl p-4 sm:p-5 border border-[#6b88b3]/30">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs sm:text-sm font-bold text-[#2b4263]">
+                Quick-jump to any of Nino's 5 Letters:
+              </span>
+              <span class="text-xs text-[#647896]">Saved locally in your browser</span>
+            </div>
+            <div id="hubLetterPills" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5 LETTERS SECTION -->
+    <section id="view-letters" class="view-section hidden animate-pop">
+      <div class="paper-card rounded-3xl overflow-hidden border-2 border-[#6b88b3]/30">
+        <div class="gingham-rose px-5 sm:px-10 py-7 sm:py-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button
+              type="button"
+              onclick="navigateTo('hub')"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#fffdf9] border-2 border-[#b86c7e]/40 text-[#8d4c5e] font-semibold text-sm hover:bg-[#fdf3f5] transition"
+            >
+              ← Back to Surprise
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="editLetterBtn"
+                onclick="toggleEditLetter()"
+                class="px-4 py-2 rounded-full bg-[#fffdf9] border border-[#6b88b3]/40 text-[#2b4263] font-semibold text-xs sm:text-sm hover:bg-[#eef3fa] transition"
+              >
+                ✎ Edit Letter
+              </button>
+              <button
+                type="button"
+                onclick="resetAllLetters()"
+                class="px-3.5 py-2 rounded-full bg-[#fffdf9]/80 border border-[#b86c7e]/35 text-[#8d4c5e] font-semibold text-xs hover:bg-white transition"
+              >
+                Reset Defaults
+              </button>
+            </div>
+          </div>
+
+          <!-- 5 Letter Selector Tabs -->
+          <div id="letterTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-7" role="tablist" aria-label="Five birthday letters"></div>
+
+          <!-- Envelope + Open Letter Stage -->
+          <div class="max-w-3xl mx-auto">
+            <!-- Interactive Envelope Preview -->
+            <div id="envelopeBox" class="envelope-open relative bg-[#fffdf9] rounded-3xl border-2 border-[#6b88b3]/35 p-5 sm:p-8 shadow-lg">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-dashed border-[#6b88b3]/35">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="toggleEnvelopeSeal()"
+                    class="w-11 h-11 rounded-full bg-[#b86c7e] text-white font-bold text-xs shadow flex items-center justify-center border-2 border-[#8c4758] hover:scale-105 transition"
+                    title="Toggle wax seal / envelope state"
+                  >
+                    ♥
+                  </button>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider font-bold text-[#8d4c5e]">
+                      Letter <span id="letterNumberLabel">1</span> of 5 · To Nino Crusio
+                    </p>
+                    <h2 id="letterTitleDisplay" class="font-display text-2xl sm:text-3xl font-bold text-[#25344b]"></h2>
+                  </div>
+                </div>
+                <span id="letterTagBadge" class="px-3 py-1 rounded-full bg-[#dce6f5] text-[#2b4263] text-xs font-semibold"></span>
+              </div>
+
+              <!-- Letter Body (Read Mode) -->
+              <div id="letterReadView" class="space-y-4">
+                <p class="font-hand text-2xl text-[#b86c7e]">Dear Nino,</p>
+                <div id="letterBodyDisplay" class="text-[#2b3c54] text-base sm:text-lg leading-relaxed whitespace-pre-line"></div>
+                <p id="letterSignoffDisplay" class="font-hand text-2xl text-[#3f587d] pt-2"></p>
+              </div>
+
+              <!-- Letter Body (Edit Mode) -->
+              <div id="letterEditView" class="hidden space-y-4">
+                <div>
+                  <label for="letterTitleInput" class="block text-xs font-bold text-[#2b4263] mb-1">Letter Title</label>
+                  <input id="letterTitleInput" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#6b88b3]/40 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#6b88b3]" />
+                </div>
+                <div>
+                  <label for="letterBodyInput" class="block text-xs font-bold text-[#2b4263] mb-1">Message</label>
+                  <textarea id="letterBodyInput" rows="7" class="w-full px-3.5 py-2.5 rounded-xl border border-[#6b88b3]/40 bg-white text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#6b88b3]"></textarea>
+                </div>
+                <div>
+                  <label for="letterSignoffInput" class="block text-xs font-bold text-[#2b4263] mb-1">Sign-off</label>
+                  <input id="letterSignoffInput" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#6b88b3]/40 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#6b88b3]" />
+                </div>
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="saveCurrentLetter()"
+                    class="px-5 py-2 rounded-full bg-[#3f587d] text-white font-bold text-sm hover:bg-[#2b4263] transition"
+                  >
+                    Save Letter
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleEditLetter(false)"
+                    class="px-4 py-2 rounded-full bg-[#eef3fa] text-[#2b4263] font-semibold text-sm hover:bg-[#dce6f5] transition"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prev / Next Controls -->
+              <div class="mt-7 pt-4 border-t border-[#6b88b3]/20 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onclick="stepLetter(-1)"
+                  class="px-5 py-2.5 rounded-full bg-[#dce6f5] hover:bg-[#c8d8f0] text-[#2b4263] font-bold text-sm transition"
+                >
+                  ← Previous Letter
+                </button>
+                <div class="flex items-center gap-1.5" id="letterDots"></div>
+                <button
+                  type="button"
+                  onclick="stepLetter(1)"
+                  class="px-5 py-2.5 rounded-full bg-[#3f587d] hover:bg-[#2b4263] text-white font-bold text-sm transition"
+                >
+                  Next Letter →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FLOWERS SECTION -->
+    <section id="view-flowers" class="view-section hidden animate-pop">
+      <div class="paper-card rounded-3xl overflow-hidden border-2 border-[#6b88b3]/30">
+        <div class="gingham-blue px-5 sm:px-10 py-8 sm:py-12">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button
+              type="button"
+              onclick="navigateTo('hub')"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#fffdf9] border-2 border-[#6b88b3]/40 text-[#2b4263] font-semibold text-sm hover:bg-[#eef3fa] transition"
+            >
+              ← Back to Surprise
+            </button>
+            <span class="px-3.5 py-1 rounded-full bg-[#fffdf9] text-[#8d4c5e] border border-[#e2b4bd] text-xs font-bold">
+              Tap the bouquet for petals
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 flex justify-center relative">
+              <!-- Fluttering Butterflies -->
+              <svg viewBox="0 0 80 60" class="w-14 h-11 absolute top-2 left-6 sm:left-12 animate-flutter scrap-shadow" aria-hidden="true">
+                <path d="M40 30 Q12 4 12 28 Q12 44 40 34 Z" fill="#dce6f5" stroke="#3f587d" stroke-width="2.5" />
+                <path d="M40 30 Q68 4 68 28 Q68 44 40 34 Z" fill="#f7dfe4" stroke="#b86c7e" stroke-width="2.5" />
+                <line x1="40" y1="18" x2="40" y2="44" stroke="#2b4263" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <svg viewBox="0 0 80 60" class="w-12 h-9 absolute top-10 right-6 sm:right-12 animate-flutter scrap-shadow" style="animation-delay: 0.9s;" aria-hidden="true">
+                <path d="M40 30 Q12 4 12 28 Q12 44 40 34 Z" fill="#f7dfe4" stroke="#b86c7e" stroke-width="2.5" />
+                <path d="M40 30 Q68 4 68 28 Q68 44 40 34 Z" fill="#dce6f5" stroke="#3f587d" stroke-width="2.5" />
+                <line x1="40" y1="18" x2="40" y2="44" stroke="#2b4263" stroke-width="3" stroke-linecap="round" />
+              </svg>
+
+              <!-- Interactive Bouquet SVG -->
+              <button
+                type="button"
+                onclick="burstPetals(event)"
+                class="w-72 sm:w-80 scrap-shadow hover:scale-[1.03] active:scale-95 transition focus:outline-none"
+                aria-label="Interactive birthday flower bouquet — click to release petals"
+              >
+                <svg viewBox="0 0 320 340" class="w-full h-auto">
+                  <!-- Stems & leaves -->
+                  <path d="M160 150 L110 250 M160 150 L160 255 M160 150 L210 250" stroke="#5b8266" stroke-width="8" stroke-linecap="round" />
+                  <ellipse cx="102" cy="184" rx="26" ry="12" transform="rotate(-28 102 184)" fill="#7ca386" />
+                  <ellipse cx="218" cy="184" rx="26" ry="12" transform="rotate(28 218 184)" fill="#7ca386" />
+
+                  <!-- Bouquet paper wrap -->
+                  <path d="M84 188 L236 188 L194 316 L126 316 Z" fill="#fffdf9" stroke="#6b88b3" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M110 188 L160 296 L210 188" fill="#dce6f5" opacity="0.65" />
+                  <!-- Ribbon bow -->
+                  <path d="M160 242 Q122 222 114 248 Q126 266 160 248 Z" fill="#e2b4bd" stroke="#8d4c5e" stroke-width="3" />
+                  <path d="M160 242 Q198 222 206 248 Q194 266 160 248 Z" fill="#e2b4bd" stroke="#8d4c5e" stroke-width="3" />
+                  <circle cx="160" cy="245" r="9" fill="#b86c7e" />
+
+                  <!-- Blush & Blue Blooms -->
+                  <g>
+                    <circle cx="110" cy="128" r="34" fill="#f5ccd5" stroke="#b86c7e" stroke-width="3" />
+                    <circle cx="110" cy="128" r="12" fill="#fffdf9" />
+                    <circle cx="210" cy="128" r="34" fill="#dce6f5" stroke="#3f587d" stroke-width="3" />
+                    <circle cx="210" cy="128" r="12" fill="#fffdf9" />
+                    <circle cx="160" cy="92" r="38" fill="#f9dfe5" stroke="#b86c7e" stroke-width="3" />
+                    <circle cx="160" cy="92" r="14" fill="#f3c5cf" />
+                    <circle cx="138" cy="154" r="28" fill="#fffdf9" stroke="#6b88b3" stroke-width="3" />
+                    <circle cx="138" cy="154" r="9" fill="#e2b4bd" />
+                    <circle cx="186" cy="154" r="28" fill="#f5ccd5" stroke="#b86c7e" stroke-width="3" />
+                    <circle cx="186" cy="154" r="9" fill="#6b88b3" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 bg-[#fffdf9] rounded-3xl p-6 sm:p-8 border-2 border-[#e2b4bd] shadow-md">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#f7dfe4] text-[#8d4c5e] text-xs font-bold mb-3">
+                January Blooms
+              </span>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#25344b]">
+                Like flowers, may your year always bloom.
+              </h2>
+              <p class="mt-4 text-[#3b4f6b] leading-relaxed text-sm sm:text-base">
+                Happy Birthday, Nino Crusio! Even in the middle of January's crisp start, may your days stay bright with warmth, good company, quiet mornings, and unexpected wins that make you smile.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onclick="burstPetals()"
+                  class="px-5 py-2.5 rounded-full bg-[#b86c7e] hover:bg-[#9e5567] text-white font-bold text-sm shadow transition"
+                >
+                  ✦ Scatter Petals &amp; Sparkles
+                </button>
+                <button
+                  type="button"
+                  onclick="navigateTo('cake')"
+                  class="px-5 py-2.5 rounded-full bg-[#dce6f5] hover:bg-[#c8d8f0] text-[#2b4263] font-bold text-sm transition"
+                >
+                  Go to Cake →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAKE & VINYL SECTION -->
+    <section id="view-cake" class="view-section hidden animate-pop">
+      <div class="paper-card rounded-3xl overflow-hidden border-2 border-[#6b88b3]/30">
+        <div class="gingham-rose px-5 sm:px-10 py-8 sm:py-12">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button
+              type="button"
+              onclick="navigateTo('hub')"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#fffdf9] border-2 border-[#b86c7e]/40 text-[#8d4c5e] font-semibold text-sm hover:bg-[#fdf3f5] transition"
+            >
+              ← Back to Surprise
+            </button>
+            <span class="px-3.5 py-1 rounded-full bg-[#fffdf9] text-[#2b4263] border border-[#6b88b3]/40 text-xs font-bold">
+              Make a wish, Nino!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Cake Column -->
+            <div class="lg:col-span-12 max-w-2xl w-full mx-auto bg-[#fffdf9] rounded-3xl p-6 sm:p-8 border-2 border-[#6b88b3]/30 shadow-md flex flex-col items-center text-center">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#25344b] mb-3">
+                Happy Birthday Cake
+              </h2>
+
+              <svg viewBox="0 0 280 230" class="w-64 sm:w-72 h-auto scrap-shadow" role="img" aria-label="Decorated birthday cake with candles">
+                <!-- Plate -->
+                <ellipse cx="140" cy="204" rx="116" ry="16" fill="#dce6f5" stroke="#6b88b3" stroke-width="3" />
+                <!-- Cake Body -->
+                <rect x="48" y="106" width="184" height="94" rx="18" fill="#fffdf9" stroke="#2b4263" stroke-width="3.5" />
+                <!-- Frosting drip -->
+                <path d="M48 124 Q74 148 98 124 Q122 150 140 124 Q162 150 186 124 Q210 148 232 124 L232 106 L48 106 Z" fill="#dce6f5" stroke="#2b4263" stroke-width="3" />
+                <!-- Ribbon trim -->
+                <rect x="52" y="168" width="176" height="14" rx="6" fill="#e2b4bd" />
+                <!-- Text -->
+                <text x="140" y="160" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="#2b4263">
+                  NINO · JAN 1
+                </text>
+
+                <!-- 3 Candles -->
+                <g>
+                  <rect x="92" y="64" width="12" height="42" rx="4" fill="#6b88b3" stroke="#2b4263" stroke-width="2.5" />
+                  <rect x="134" y="56" width="12" height="50" rx="4" fill="#e2b4bd" stroke="#2b4263" stroke-width="2.5" />
+                  <rect x="176" y="64" width="12" height="42" rx="4" fill="#6b88b3" stroke="#2b4263" stroke-width="2.5" />
+                  <!-- Flames -->
+                  <path class="candle-flame flame-active" d="M98 38 Q109 52 98 63 Q87 52 98 38 Z" fill="#f7c948" />
+                  <path class="candle-flame flame-active" d="M140 30 Q152 45 140 56 Q128 45 140 30 Z" fill="#ff9f68" />
+                  <path class="candle-flame flame-active" d="M182 38 Q193 52 182 63 Q171 52 182 38 Z" fill="#f7c948" />
+                </g>
+              </svg>
+
+              <button
+                type="button"
+                id="candleBtn"
+                onclick="toggleCandles()"
+                class="mt-4 px-6 py-2.5 rounded-full bg-[#3f587d] hover:bg-[#2b4263] text-white font-bold text-sm shadow transition"
+              >
+                Blow Out Candles
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- State & Persistence ---
+    const STORAGE_KEY = 'nino_crusio_birthday_letters_v1';
+
+    const DEFAULT_LETTERS = [
+      {
+        id: 1,
+        tab: '1. New Year',
+        tag: 'Jan. 1 Wishes',
+        title: 'New Year Wishes',
+        body: 'Happy Birthday, Nino Crusio! Starting the year on January 1st feels like the universe itself sets off fireworks just for you. May this new year bring clarity, steady momentum, and moments that feel effortless.',
+        signoff: 'With warmest wishes always,'
+      },
+      {
+        id: 2,
+        tab: '2. Gratitude',
+        tag: 'Memories',
+        title: 'Gratitude & Memories',
+        body: 'Thank you for the laughs, the conversations that run late, and the quiet kindness you bring into the room. Looking back at our favorite memories makes me even more grateful to celebrate you today.',
+        signoff: 'So glad you are in my corner,'
+      },
+      {
+        id: 3,
+        tab: '3. Adventures',
+        tag: 'Inside Jokes',
+        title: 'Inside Jokes & Adventures',
+        body: 'Here is to more spontaneous plans, questionable food stops, and stories that only make sense to us. Save a few empty pages in your calendar—this year needs a few more adventures.',
+        signoff: 'Ready for the next detour,'
+      },
+      {
+        id: 4,
+        tab: '4. Dreams',
+        tag: 'Ahead',
+        title: 'Dreams for the Year Ahead',
+        body: 'Whatever goals you are sketching out for this chapter, I hope you chase them with confidence and celebrate every small milestone along the way. You deserve big wins and peaceful nights.',
+        signoff: 'Cheering you on every step,'
+      },
+      {
+        id: 5,
+        tab: '5. Toast',
+        tag: 'Celebration',
+        title: 'A Toast to Jan. 1',
+        body: 'Raise a glass (or a slice of cake) to Nino Crusio! May your health stay strong, your circle stay loyal, and your birthday feel just as thoughtful as the energy you give to others.',
+        signoff: 'Happy Birthday, Nino!'
+      }
+    ];
+
+    let letters = loadLetters();
+    let activeLetterIndex = 0;
+    let isEditingLetter = false;
+    let candlesLit = true;
+
+    function loadLetters() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_LETTERS);
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length === 5) return parsed;
+      } catch (err) {
+        console.warn('Could not load saved letters:', err);
+      }
+      return structuredClone(DEFAULT_LETTERS);
+    }
+
+    function persistLetters() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
+      } catch (err) {
+        console.warn('Could not save letters:', err);
+      }
+    }
+
+    // --- Navigation ---
+    function navigateTo(viewName, letterIdx = null) {
+      document.querySelectorAll('.view-section').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.dataset.nav === viewName;
+        btn.className = isActive
+          ? 'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#3f587d] text-white shadow-sm transition'
+          : 'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#2b4263] hover:bg-[#dce6f5] transition';
+      });
+
+      if (viewName === 'letters') {
+        if (typeof letterIdx === 'number') activeLetterIndex = letterIdx;
+        renderLettersSection();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSurpriseHub() {
+      spawnConfetti(26);
+      navigateTo('hub');
+    }
+
+    function jumpToLetter(index) {
+      navigateTo('letters', index);
+    }
+
+    // --- Letters Rendering & Editing ---
+    function renderHubPills() {
+      const wrap = document.getElementById('hubLetterPills');
+      wrap.innerHTML = letters
+        .map(
+          (l, i) => `
+          <button
+            type="button"
+            onclick="jumpToLetter(${i})"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f7dfe4] hover:bg-[#e2b4bd] text-[#7a3f50] border border-[#b86c7e]/35 transition"
+          >
+            ${escapeHtml(l.tab)}: ${escapeHtml(l.title)}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function renderLettersSection() {
+      isEditingLetter = false;
+      document.getElementById('letterReadView').classList.remove('hidden');
+      document.getElementById('letterEditView').classList.add('hidden');
+      document.getElementById('editLetterBtn').textContent = '✎ Edit Letter';
+
+      const tabsEl = document.getElementById('letterTabs');
+      tabsEl.innerHTML = letters
+        .map((l, i) => {
+          const active = i === activeLetterIndex;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              onclick="selectLetter(${i})"
+              class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border-2 transition text-center ${
+                active
+                  ? 'bg-[#3f587d] text-white border-[#2b4263] shadow'
+                  : 'bg-[#fffdf9] text-[#2b4263] border-[#6b88b3]/30 hover:bg-[#eef3fa]'
+              }"
+            >
+              ${escapeHtml(l.tab)}
+            </button>
+          `;
+        })
+        .join('');
+
+      const current = letters[activeLetterIndex];
+      document.getElementById('letterNumberLabel').textContent = String(activeLetterIndex + 1);
+      document.getElementById('letterTitleDisplay').textContent = current.title;
+      document.getElementById('letterTagBadge').textContent = current.tag;
+      document.getElementById('letterBodyDisplay').textContent = current.body;
+      document.getElementById('letterSignoffDisplay').textContent = current.signoff;
+
+      const dotsEl = document.getElementById('letterDots');
+      dotsEl.innerHTML = letters
+        .map(
+          (_, i) => `
+          <button
+            type="button"
+            onclick="selectLetter(${i})"
+            aria-label="Go to letter ${i + 1}"
+            class="w-2.5 h-2.5 rounded-full transition ${
+              i === activeLetterIndex ? 'bg-[#b86c7e] scale-125' : 'bg-[#6b88b3]/35'
+            }"
+          ></button>
+        `
+        )
+        .join('');
+    }
+
+    function selectLetter(index) {
+      activeLetterIndex = (index + letters.length) % letters.length;
+      renderLettersSection();
+    }
+
+    function stepLetter(delta) {
+      selectLetter(activeLetterIndex + delta);
+    }
+
+    function toggleEnvelopeSeal() {
+      const box = document.getElementById('envelopeBox');
+      box.classList.toggle('envelope-open');
+      showToast(box.classList.contains('envelope-open') ? 'Envelope opened ♥' : 'Envelope sealed ♥');
+    }
+
+    function toggleEditLetter(forceState = null) {
+      isEditingLetter = typeof forceState === 'boolean' ? forceState : !isEditingLetter;
+      const current = letters[activeLetterIndex];
+      document.getElementById('letterReadView').classList.toggle('hidden', isEditingLetter);
+      document.getElementById('letterEditView').classList.toggle('hidden', !isEditingLetter);
+      document.getElementById('editLetterBtn').textContent = isEditingLetter ? 'Viewing' : '✎ Edit Letter';
+
+      if (isEditingLetter) {
+        document.getElementById('letterTitleInput').value = current.title;
+        document.getElementById('letterBodyInput').value = current.body;
+        document.getElementById('letterSignoffInput').value = current.signoff;
+      }
+    }
+
+    function saveCurrentLetter() {
+      const title = document.getElementById('letterTitleInput').value.trim();
+      const body = document.getElementById('letterBodyInput').value.trim();
+      const signoff = document.getElementById('letterSignoffInput').value.trim();
+
+      if (!title || !body) {
+        showToast('Please keep both a title and a message.');
+        return;
+      }
+
+      letters[activeLetterIndex] = {
+        ...letters[activeLetterIndex],
+        title,
+        body,
+        signoff: signoff || 'Warmly,'
+      };
+      persistLetters();
+      renderHubPills();
+      renderLettersSection();
+      showToast('Letter saved for Nino Crusio!');
+    }
+
+    function resetAllLetters() {
+      letters = structuredClone(DEFAULT_LETTERS);
+      persistLetters();
+      renderHubPills();
+      renderLettersSection();
+      showToast('All 5 letters restored to defaults.');
+    }
+
+    // --- Flowers Petals Burst ---
+    function burstPetals(event = null) {
+      const cx = event ? event.clientX : window.innerWidth * 0.5;
+      const cy = event ? event.clientY : window.innerHeight * 0.45;
+      const glyphs = ['🌸', '✿', '✦', '💙', '❀'];
+
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.className = 'petal-burst text-xl';
+        el.textContent = glyphs[i % glyphs.length];
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+        const dist = 70 + Math.random() * 120;
+        el.style.left = `${cx}px`;
+        el.style.top = `${cy}px`;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 260}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    // --- Cake Candles ---
+    function toggleCandles() {
+      candlesLit = !candlesLit;
+      document.querySelectorAll('.candle-flame').forEach((flame) => {
+        flame.style.display = candlesLit ? '' : 'none';
+      });
+      const btn = document.getElementById('candleBtn');
+      if (candlesLit) {
+        btn.textContent = 'Blow Out Candles';
+        showToast('Candles relit for Nino!');
+      } else {
+        btn.textContent = 'Relight Candles';
+        spawnConfetti(48);
+        showToast('Wish made! Happy Birthday, Nino Crusio!');
+      }
+    }
+
+    // --- Confetti & Toast ---
+    function spawnConfetti(count = 36) {
+      const colors = ['#6b88b3', '#e2b4bd', '#f7c948', '#dce6f5', '#b86c7e'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.width = `${7 + Math.random() * 7}px`;
+        piece.style.height = `${10 + Math.random() * 9}px`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--dur', `${1.9 + Math.random() * 1.4}s`);
+        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 180}px`);
+        piece.style.setProperty('--rot', `${360 + Math.random() * 540}deg`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // --- Init ---
+    renderHubPills();
+    renderLettersSection();
+    navigateTo('home');
+  </script>
+</body>
+</html>
