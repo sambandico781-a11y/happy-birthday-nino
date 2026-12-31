@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Nino Crusio — Jan. 1 Court Edition</title>
+  <style>
+    :root {
+      --orange: #e05a1b;
+      --orange-dark: #b9440e;
+      --gold: #f5b700;
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --wood-light: #d79c63;
+      --wood-dark: #b3733e;
+      --cream: #fffaf2;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.34);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    .font-athletic {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Segoe UI Black", sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Confetti canvas sits above views without blocking clicks */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* Top Scoreboard Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--cream);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .jersey-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--orange);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--cream);
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn, .action-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-btn {
+      background: var(--navy-mid);
+      color: var(--cream);
+      border-color: rgba(245, 183, 0, 0.35);
+    }
+
+    .nav-btn:hover {
+      background: #2b3a52;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.is-active {
+      background: var(--orange);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .reset-btn {
+      background: transparent;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .reset-btn:hover {
+      background: rgba(245, 183, 0, 0.16);
+    }
+
+    /* Main Container */
+    .page-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .court-shell {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      background-color: var(--wood-light);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 65, 24, 0.15) 0px,
+          rgba(120, 65, 24, 0.15) 2px,
+          transparent 2px,
+          transparent 56px
+        ),
+        linear-gradient(180deg, rgba(255, 250, 242, 0.18), rgba(135, 76, 30, 0.32));
+    }
+
+    .court-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .court-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 20px 34px;
+    }
+
+    @media (min-width: 768px) {
+      .court-content {
+        padding: 38px 40px 44px;
+      }
+    }
+
+    /* Home / Tip-Off Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1.25fr;
+      }
+    }
+
+    .scoreboard-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange);
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero-box-card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+    }
+
+    .hero-title {
+      margin: 6px 0 10px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.02;
+      color: var(--navy);
+    }
+
+    .hero-title span {
+      color: var(--orange);
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .gift-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--orange);
+      color: var(--cream);
+      border: 3px solid var(--navy);
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--navy);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .gift-trigger:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 var(--navy);
+    }
+
+    .gift-trigger:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 var(--navy);
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .float-anim {
+      animation: floatBounce 3.6s ease-in-out infinite;
+    }
+
+    /* Section Header Bar */
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .back-btn {
+      background: var(--cream);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: var(--gold);
+    }
+
+    /* Hub Cards */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .hub-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hub-card {
+      position: relative;
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--navy);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+    }
+
+    .hub-card-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .progress-panel {
+      margin-top: 22px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 250, 242, 0.16);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      transition: width 0.28s ease;
+    }
+
+    /* 5 Letters Grid */
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .envelope-card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--navy);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.26);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .envelope-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quarter-tag {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .seal-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .envelope-card.is-read .seal-dot {
+      background: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .envelope-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .envelope-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px dashed rgba(224, 90, 27, 0.45);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .seal-anim {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: var(--cream);
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      animation: sealPop 0.36s ease;
+    }
+
+    @keyframes sealPop {
+      0% { transform: scale(0.75) rotate(-12deg); }
+      70% { transform: scale(1.08) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .close-btn {
+      background: var(--navy);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 12px 0 6px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .field-textarea {
+      min-height: 165px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .save-btn {
+      background: var(--orange);
+      color: var(--cream);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .save-btn:hover {
+      background: var(--orange-dark);
+    }
+
+    /* Bouquet Section */
+    .bouquet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .bouquet-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .bouquet-stage {
+      position: relative;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .flower-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .flower-node:hover, .flower-node.is-bloomed {
+      transform: scale(1.13);
+    }
+
+    .butterfly-drift {
+      animation: butterflyDrift 4.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes butterflyDrift {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(8px, -10px) rotate(7deg); }
+    }
+
+    .note-card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--navy);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+    }
+
+    /* Cake Section */
+    .cake-card {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--navy);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.34);
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+      50% { transform: scale(1.15, 0.88) rotate(3deg); opacity: 1; }
+    }
+
+    .flame-group {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flicker 0.28s ease-in-out infinite;
+    }
+
+    .flame-group.is-out {
+      display: none;
+    }
+
+    .cake-btn {
+      margin-top: 14px;
+      background: var(--orange);
+      color: var(--cream);
+      border: 3px solid var(--navy);
+      border-radius: 14px;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--navy);
+    }
+
+    .cake-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--navy);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--navy);
+      color: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" data-view="home">
+        <span class="jersey-badge">#01</span>
+        <span>
+          <span class="brand-title">Nino Crusio</span>
+          <span class="brand-sub">Jan. 1 · Court Edition</span>
+        </span>
+      </button>
+
+      <nav class="nav-group" aria-label="Primary navigation">
+        <button type="button" class="nav-btn is-active" data-view="home">Home</button>
+        <button type="button" class="nav-btn" data-view="hub">Hub</button>
+        <button type="button" class="nav-btn" data-view="letters">Letters</button>
+        <button type="button" class="nav-btn" data-view="bouquet">Bouquet</button>
+        <button type="button" class="nav-btn" data-view="cake">Cake</button>
+        <button type="button" class="action-btn reset-btn" id="resetGameBtn">Reset / New Game</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- HOME / TIP-OFF -->
+    <section id="view-home" class="view-panel">
+      <div class="court-shell">
+        <svg class="court-lines-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="24" y="24" width="952" height="512" rx="18" fill="none" stroke="#fffaf2" stroke-width="5" />
+          <line x1="500" y1="24" x2="500" y2="536" stroke="#fffaf2" stroke-width="5" />
+          <circle cx="500" cy="280" r="88" fill="none" stroke="#fffaf2" stroke-width="5" />
+          <rect x="24" y="168" width="160" height="224" fill="none" stroke="#fffaf2" stroke-width="4" />
+          <rect x="816" y="168" width="160" height="224" fill="none" stroke="#fffaf2" stroke-width="4" />
+        </svg>
+
+        <div class="court-content">
+          <div class="scoreboard-strip">
+            <span class="pill-dark">🏀 Tip-Off · Jan. 1</span>
+            <span class="pill-orange">Championship Birthday Drop</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="float-anim" style="display:flex;justify-content:center;">
+              <svg viewBox="0 0 300 290" width="290" height="280" role="img" aria-label="Basketball gift box centerpiece">
+                <rect x="66" y="16" width="168" height="66" rx="10" fill="#0f172a" stroke="#fffaf2" stroke-width="4" />
+                <rect x="112" y="42" width="76" height="30" rx="4" fill="none" stroke="#f5b700" stroke-width="3.5" />
+                <line x1="94" y1="82" x2="206" y2="82" stroke="#e05a1b" stroke-width="8" stroke-linecap="round" />
+                <path d="M104 84 L118 116 M132 84 L140 116 M168 84 L160 116 M196 84 L182 116" stroke="#fffaf2" stroke-width="2.5" stroke-dasharray="4 3" />
+                <!-- Gift box -->
+                <rect x="74" y="148" width="152" height="114" rx="14" fill="#e05a1b" stroke="#0f172a" stroke-width="5" />
+                <path d="M74 205 Q150 182 226 205" fill="none" stroke="#0f172a" stroke-width="4" />
+                <rect x="139" y="148" width="22" height="114" fill="#f5b700" stroke="#0f172a" stroke-width="3" />
+                <rect x="62" y="124" width="176" height="30" rx="8" fill="#0f172a" stroke="#f5b700" stroke-width="3.5" />
+                <rect x="139" y="124" width="22" height="30" fill="#f5b700" />
+                <path d="M150 124 Q108 86 94 112 Q114 132 150 124 Z" fill="#f5b700" stroke="#0f172a" stroke-width="3.5" />
+                <path d="M150 124 Q192 86 206 112 Q186 132 150 124 Z" fill="#f5b700" stroke="#0f172a" stroke-width="3.5" />
+                <circle cx="150" cy="124" r="11" fill="#fffaf2" stroke="#0f172a" stroke-width="3.5" />
+              </svg>
+            </div>
+
+            <div class="hero-box-card">
+              <div class="pill-dark" style="margin-bottom:10px;">Starting Lineup · Nino Crusio</div>
+              <h1 class="font-athletic hero-title">Happy Birthday <span>Nino Crusio</span></h1>
+              <p class="hero-desc">
+                Welcome to your January 1st courtside surprise. Open the locker box to read and edit <strong>5 basketball letters (Q1–Q5)</strong>, bloom a <strong>courtside flower bouquet</strong>, and blow out the candles on your <strong>birthday cake</strong>.
+              </p>
+              <button type="button" class="gift-trigger" id="openLockerBtn">
+                <span>🎁</span>
+                <span>Open Locker Hub</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURPRISE HUB -->
+    <section id="view-hub" class="view-panel hidden">
+      <div class="court-shell">
+        <div class="court-content">
+          <div class="section-top">
+            <button type="button" class="back-btn" data-view="home">← Home Court</button>
+            <span class="pill-dark">Nino Crusio · Jan. 1</span>
+          </div>
+
+          <div style="text-align:center;margin-bottom:24px;">
+            <span class="pill-dark" style="font-size:15px;padding:8px 20px;">🏆 Championship Surprise Hub</span>
+          </div>
+
+          <div class="hub-grid">
+            <button type="button" class="hub-card" data-view="letters">
+              <svg viewBox="0 0 120 110" width="110" height="100" aria-hidden="true">
+                <path d="M60 98 C24 72 10 48 24 28 C34 14 52 18 60 30 C68 18 86 14 96 28 C110 48 96 72 60 98 Z" fill="#0f172a" stroke="#f5b700" stroke-width="4" />
+                <rect x="34" y="42" width="52" height="32" rx="4" fill="#fffaf2" stroke="#e05a1b" stroke-width="3" />
+                <path d="M34 45 L60 62 L86 45" fill="none" stroke="#0f172a" stroke-width="3" />
+              </svg>
+              <div class="font-athletic" style="font-size:22px;color:var(--navy);">5 Letters (Q1–Q5)</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;">Open, edit &amp; save locker notes</div>
+              <span class="hub-card-badge" id="hubLettersBadge">0/5 Read</span>
+            </button>
+
+            <button type="button" class="hub-card" data-view="bouquet">
+              <svg viewBox="0 0 120 110" width="110" height="100" aria-hidden="true">
+                <path d="M60 98 C24 72 10 48 24 28 C34 14 52 18 60 30 C68 18 86 14 96 28 C110 48 96 72 60 98 Z" fill="#e05a1b" stroke="#0f172a" stroke-width="4" />
+                <circle cx="46" cy="48" r="11" fill="#fffaf2" stroke="#0f172a" stroke-width="2.5" />
+                <circle cx="74" cy="48" r="11" fill="#f5b700" stroke="#0f172a" stroke-width="2.5" />
+                <circle cx="60" cy="36" r="11" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5" />
+              </svg>
+              <div class="font-athletic" style="font-size:22px;color:var(--navy);">Flower Bouquet</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;">Tap blooms for court notes</div>
+              <span class="hub-card-badge" id="hubBouquetBadge">0/5 Bloomed</span>
+            </button>
+
+            <button type="button" class="hub-card" data-view="cake">
+              <svg viewBox="0 0 120 110" width="110" height="100" aria-hidden="true">
+                <path d="M60 98 C24 72 10 48 24 28 C34 14 52 18 60 30 C68 18 86 14 96 28 C110 48 96 72 60 98 Z" fill="#0f172a" stroke="#f5b700" stroke-width="4" />
+                <rect x="34" y="54" width="52" height="28" rx="6" fill="#fffaf2" stroke="#e05a1b" stroke-width="3" />
+                <circle cx="60" cy="38" r="7" fill="#f5b700" />
+              </svg>
+              <div class="font-athletic" style="font-size:22px;color:var(--navy);">Birthday Cake</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;">Blow out candles &amp; confetti</div>
+              <span class="hub-card-badge" id="hubCakeBadge">Candles Lit</span>
+            </button>
+          </div>
+
+          <div class="progress-panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
+              <strong class="font-athletic" style="color:var(--gold);font-size:15px;">Season Celebration Progress</strong>
+              <span id="progressPercentText" style="font-size:13px;font-weight:800;color:var(--cream);">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <div id="progressSummaryText" style="font-size:13px;color:rgba(255,250,242,0.85);">
+              Read all 5 letters, bloom all 5 flowers, and make your birthday wish on the cake.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 LETTERS -->
+    <section id="view-letters" class="view-panel hidden">
+      <div class="court-shell">
+        <div class="court-content">
+          <div class="section-top">
+            <button type="button" class="back-btn" data-view="hub">← Back to Hub</button>
+            <span class="pill-dark" id="lettersProgressPill">0 / 5 Letters Opened</span>
+          </div>
+
+          <div class="letters-grid" id="lettersGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUQUET -->
+    <section id="view-bouquet" class="view-panel hidden">
+      <div class="court-shell">
+        <div class="court-content">
+          <div class="section-top">
+            <button type="button" class="back-btn" data-view="hub">← Back to Hub</button>
+            <span class="pill-dark" id="bouquetProgressPill">0 / 5 Blooms Highlighted</span>
+          </div>
+
+          <div class="bouquet-grid">
+            <div class="bouquet-stage">
+              <svg viewBox="0 0 360 370" width="360" height="370" style="max-width:100%;height:auto;" role="img" aria-label="Interactive basketball bouquet with 5 clickable flowers">
+                <!-- Butterflies -->
+                <g class="butterfly-drift">
+                  <path d="M58 64 Q36 38 38 62 Q40 78 58 68 Z" fill="#f5b700" stroke="#0f172a" stroke-width="2.5" />
+                  <path d="M58 64 Q80 38 78 62 Q76 78 58 68 Z" fill="#e05a1b" stroke="#0f172a" stroke-width="2.5" />
+                </g>
+                <g class="butterfly-drift" style="animation-delay:1.5s;">
+                  <path d="M302 82 Q280 56 282 80 Q284 96 302 86 Z" fill="#fffaf2" stroke="#0f172a" stroke-width="2.5" />
+                  <path d="M302 82 Q324 56 322 80 Q320 96 302 86 Z" fill="#f5b700" stroke="#0f172a" stroke-width="2.5" />
+                </g>
+
+                <!-- Stems -->
+                <path d="M180 155 L115 255 M180 155 L148 255 M180 155 L180 258 M180 155 L212 255 M180 155 L245 255" stroke="#2f6f4e" stroke-width="8" stroke-linecap="round" />
+
+                <!-- Jersey/Arena Wrap -->
+                <path d="M96 202 L264 202 L222 340 L138 340 Z" fill="#0f172a" stroke="#f5b700" stroke-width="4" stroke-linejoin="round" />
+                <path d="M124 202 L180 322 L236 202" fill="#1e293b" />
+                <path d="M180 252 Q136 232 128 258 Q140 278 180 258 Z" fill="#e05a1b" stroke="#f5b700" stroke-width="3" />
+                <path d="M180 252 Q224 232 232 258 Q220 278 180 258 Z" fill="#e05a1b" stroke="#f5b700" stroke-width="3" />
+                <circle cx="180" cy="255" r="10" fill="#f5b700" />
+
+                <!-- 5 Clickable Flowers -->
+                <g class="flower-node" data-flower="0">
+                  <circle cx="104" cy="148" r="34" fill="#fffaf2" stroke="#0f172a" stroke-width="3.5" />
+                  <circle cx="104" cy="148" r="13" fill="#e05a1b" />
+                </g>
+                <g class="flower-node" data-flower="1">
+                  <circle cx="144" cy="100" r="34" fill="#f5b700" stroke="#0f172a" stroke-width="3.5" />
+                  <circle cx="144" cy="100" r="13" fill="#0f172a" />
+                </g>
+                <g class="flower-node" data-flower="2">
+                  <circle cx="180" cy="156" r="36" fill="#fed7aa" stroke="#e05a1b" stroke-width="3.5" />
+                  <circle cx="180" cy="156" r="14" fill="#e05a1b" />
+                </g>
+                <g class="flower-node" data-flower="3">
+                  <circle cx="216" cy="100" r="34" fill="#fffaf2" stroke="#e05a1b" stroke-width="3.5" />
+                  <circle cx="216" cy="100" r="13" fill="#f5b700" />
+                </g>
+                <g class="flower-node" data-flower="4">
+                  <circle cx="256" cy="148" r="34" fill="#f5b700" stroke="#0f172a" stroke-width="3.5" />
+                  <circle cx="256" cy="148" r="13" fill="#0f172a" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="note-card">
+              <span class="pill-dark" id="flowerNoteTag">Tap a Flower</span>
+              <h2 class="font-athletic" id="flowerNoteTitle" style="font-size:28px;color:var(--navy);margin:12px 0 8px;">
+                Courtside Bouquet for Nino
+              </h2>
+              <p id="flowerNoteBody" style="margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.6;">
+                Click any of the 5 flowers around the basketball wrap to bloom it and read a birthday note for January 1st.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" class="save-btn" id="bloomAllBtn">Bloom All 5</button>
+                <button type="button" class="back-btn" data-view="cake">Go to Cake →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAKE -->
+    <section id="view-cake" class="view-panel hidden">
+      <div class="court-shell">
+        <div class="court-content">
+          <div class="section-top">
+            <button type="button" class="back-btn" data-view="hub">← Back to Hub</button>
+            <span class="pill-dark">Buzzer-Beater Wish · Jan. 1</span>
+          </div>
+
+          <div class="cake-card">
+            <h2 class="font-athletic" style="font-size:32px;color:var(--navy);margin:0 0 10px;">
+              Championship Cake for Nino
+            </h2>
+            <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">
+              Make a wish for the new year and tap the button below to blow out the candles.
+            </p>
+
+            <svg viewBox="0 0 300 245" width="290" height="236" style="max-width:100%;height:auto;" role="img" aria-label="Layered basketball birthday cake with candles">
+              <ellipse cx="150" cy="218" rx="126" ry="16" fill="#0f172a" stroke="#f5b700" stroke-width="3" />
+              <!-- Bottom tier -->
+              <rect x="48" y="142" width="204" height="72" rx="16" fill="#fffaf2" stroke="#0f172a" stroke-width="4" />
+              <rect x="52" y="186" width="196" height="14" rx="6" fill="#f5b700" />
+              <!-- Top tier -->
+              <rect x="78" y="96" width="144" height="54" rx="14" fill="#e05a1b" stroke="#0f172a" stroke-width="4" />
+              <path d="M78 112 Q102 132 126 112 Q150 132 174 112 Q198 132 222 112 L222 96 L78 96 Z" fill="#fffaf2" />
+              <text x="150" y="138" text-anchor="middle" font-family="Impact, sans-serif" font-size="18" fill="#fffaf2" letter-spacing="1.5">
+                NINO · JAN 1
+              </text>
+
+              <!-- Candles -->
+              <rect x="104" y="58" width="12" height="38" rx="4" fill="#0f172a" stroke="#f5b700" stroke-width="2" />
+              <rect x="144" y="48" width="12" height="48" rx="4" fill="#f5b700" stroke="#0f172a" stroke-width="2" />
+              <rect x="184" y="58" width="12" height="38" rx="4" fill="#0f172a" stroke="#f5b700" stroke-width="2" />
+
+              <!-- Flames -->
+              <g class="flame-group">
+                <path d="M110 32 Q122 46 110 58 Q98 46 110 32 Z" fill="#f5b700" />
+                <path d="M150 20 Q164 36 150 48 Q136 36 150 20 Z" fill="#ff9447" />
+                <path d="M190 32 Q202 46 190 58 Q178 46 190 32 Z" fill="#f5b700" />
+              </g>
+            </svg>
+
+            <div>
+              <button type="button" class="cake-btn" id="candleToggleBtn">Blow Out Candles</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Letter Editor Modal -->
+  <div id="letterModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalLetterQuarter">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="seal-anim" id="modalSealBadge">🏀 Sealed Locker Note</span>
+          <div id="modalLetterQuarter" class="font-athletic" style="font-size:24px;color:var(--navy);margin-top:8px;">Q1 Letter</div>
+        </div>
+        <button type="button" class="close-btn" id="closeModalBtn">✕ Close</button>
+      </div>
+
+      <label class="field-label" for="letterTitleInput">Title</label>
+      <input id="letterTitleInput" class="field-input" type="text" maxlength="80" />
+
+      <label class="field-label" for="letterBodyInput">Message for Nino Crusio</label>
+      <textarea id="letterBodyInput" class="field-textarea"></textarea>
+
+      <div class="modal-footer">
+        <span id="saveStatusText" style="font-size:13px;font-weight:700;color:var(--muted);">Ready to edit</span>
+        <button type="button" class="save-btn" id="saveLetterBtn">Save Letter</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'nino_crusio_bball_birthday_v2';
+
+      const DEFAULT_LETTERS = [
+        { quarter: 'Q1', title: 'New Year Tip-Off', body: 'Happy Birthday, Nino Crusio! Starting the year on January 1st means the whole court is already cheering for you. Wishing you a strong, healthy, high-scoring year ahead.', read: false },
+        { quarter: 'Q2', title: 'Clutch Teammate', body: 'Thank you for always showing up with good energy, loyalty, and laughs. Every squad is better with someone like you in the rotation.', read: false },
+        { quarter: 'Q3', title: 'Courtside Memories', body: 'Here is to late-night talks, unforgettable games, and the kind of stories we still bring up years later. Save a few highlights for this season.', read: false },
+        { quarter: 'Q4', title: 'Fourth-Quarter Grit', body: 'Whenever things get tough, you find a way to finish strong. Keep trusting your shot and chasing the goals that matter most to you.', read: false },
+        { quarter: 'OT', title: 'Overtime Toast', body: 'Happy Birthday, Nino! May your calendar stay full of wins, great company, and reasons to celebrate long after the final buzzer.', read: false }
+      ];
+
+      const FLOWER_NOTES = [
+        { tag: 'Bloom #1 · Orange', title: 'Swagger & Confidence', body: 'May you step onto every court and into every room this year knowing your worth.' },
+        { tag: 'Bloom #2 · Gold', title: 'Championship Luck', body: 'Here is to clean bounces, green lights, and good news arriving right on time.' },
+        { tag: 'Bloom #3 · Court Cream', title: 'Peace & Recovery', body: 'Even MVPs need rest days—wishing you calm mornings and recharge nights.' },
+        { tag: 'Bloom #4 · Gold', title: 'Big Milestones', body: 'Every practice rep counts. Enjoy the wins you have earned, Nino Crusio.' },
+        { tag: 'Bloom #5 · Orange', title: 'All-Star Year', body: 'Happy January 1st! May this chapter be your favorite highlight reel yet.' }
+      ];
+
+      function cloneDefaults() {
+        return DEFAULT_LETTERS.map(function (item) {
+          return { quarter: item.quarter, title: item.title, body: item.body, read: item.read };
+        });
+      }
+
+      function safeReadState() {
+        const fallback = {
+          view: 'home',
+          letters: cloneDefaults(),
+          bloomed: [false, false, false, false, false],
+          candlesLit: true
+        };
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return fallback;
+
+          const letters = Array.isArray(parsed.letters) && parsed.letters.length === 5
+            ? parsed.letters.map(function (l, i) {
+                const def = DEFAULT_LETTERS[i];
+                return {
+                  quarter: typeof l.quarter === 'string' ? l.quarter : def.quarter,
+                  title: typeof l.title === 'string' && l.title.trim() ? l.title : def.title,
+                  body: typeof l.body === 'string' ? l.body : def.body,
+                  read: Boolean(l.read)
+                };
+              })
+            : cloneDefaults();
+
+          const bloomed = Array.isArray(parsed.bloomed) && parsed.bloomed.length === 5
+            ? parsed.bloomed.map(Boolean)
+            : [false, false, false, false, false];
+
+          const validViews = ['home', 'hub', 'letters', 'bouquet', 'cake'];
+          const view = validViews.includes(parsed.view) ? parsed.view : 'home';
+
+          return {
+            view: view,
+            letters: letters,
+            bloomed: bloomed,
+            candlesLit: typeof parsed.candlesLit === 'boolean' ? parsed.candlesLit : true
+          };
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function safeSaveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore restricted iframe storage errors
+        }
+      }
+
+      let state = safeReadState();
+      let activeLetterIndex = -1;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2300);
+      }
+
+      // --- Canvas Confetti ---
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+      let particles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        if (!confettiCanvas) return;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function launchConfetti(count) {
+        if (!confettiCanvas || !confettiCtx) return;
+        resizeCanvas();
+        const colors = ['#e05a1b', '#f5b700', '#fffaf2', '#38bdf8', '#fb923c'];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 140,
+            w: 7 + Math.random() * 7,
+            h: 10 + Math.random() * 9,
+            vx: (Math.random() - 0.5) * 4.2,
+            vy: 2.8 + Math.random() * 4.2,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.22,
+            color: colors[i % colors.length],
+            life: 160 + Math.random() * 70
+          });
+        }
+        if (!rafId) tickConfetti();
+      }
+
+      function tickConfetti() {
+        if (!confettiCanvas || !confettiCtx) return;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        const next = [];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.life -= 1;
+          if (p.life > 0 && p.y < confettiCanvas.height + 30) {
+            confettiCtx.save();
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+            next.push(p);
+          }
+        }
+        particles = next;
+        if (particles.length > 0) {
+          rafId = window.requestAnimationFrame(tickConfetti);
+        } else {
+          rafId = null;
+        }
+      }
+
+      // --- Rendering ---
+      function setView(viewName) {
+        const valid = ['home', 'hub', 'letters', 'bouquet', 'cake'];
+        state.view = valid.includes(viewName) ? viewName : 'home';
+
+        document.querySelectorAll('.view-panel').forEach(function (panel) {
+          panel.classList.toggle('hidden', panel.id !== 'view-' + state.view);
+        });
+
+        document.querySelectorAll('.nav-btn[data-view]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-view') === state.view);
+        });
+
+        safeSaveState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderLetters() {
+        const grid = document.getElementById('lettersGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        state.letters.forEach(function (letter, index) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'envelope-card' + (letter.read ? ' is-read' : '');
+          card.setAttribute('data-letter-index', String(index));
+
+          const top = document.createElement('div');
+          top.className = 'envelope-top';
+
+          const qTag = document.createElement('span');
+          qTag.className = 'quarter-tag';
+          qTag.textContent = letter.quarter + ' Letter';
+
+          const seal = document.createElement('span');
+          seal.className = 'seal-dot';
+          seal.textContent = letter.read ? '✓' : '🏀';
+
+          top.appendChild(qTag);
+          top.appendChild(seal);
+
+          const title = document.createElement('h3');
+          title.className = 'envelope-title';
+          title.textContent = letter.title;
+
+          const meta = document.createElement('span');
+          meta.className = 'envelope-meta';
+          meta.textContent = letter.read ? 'Opened · Tap to view or edit' : 'Sealed · Tap to open';
+
+          card.appendChild(top);
+          card.appendChild(title);
+          card.appendChild(meta);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderBouquet() {
+        const nodes = document.querySelectorAll('.flower-node[data-flower]');
+        nodes.forEach(function (node) {
+          const idx = Number(node.getAttribute('data-flower'));
+          node.classList.toggle('is-bloomed', Boolean(state.bloomed[idx]));
+        });
+      }
+
+      function renderCake() {
+        const flames = document.querySelectorAll('.flame-group');
+        flames.forEach(function (g) {
+          g.classList.toggle('is-out', !state.candlesLit);
+        });
+        const btn = document.getElementById('candleToggleBtn');
+        if (btn) {
+          btn.textContent = state.candlesLit ? 'Blow Out Candles' : 'Relight Candles';
+        }
+      }
+
+      function renderProgress() {
+        const readCount = state.letters.filter(function (l) { return l.read; }).length;
+        const bloomCount = state.bloomed.filter(Boolean).length;
+        const wishDone = state.candlesLit ? 0 : 1;
+
+        const totalSteps = 11;
+        const doneSteps = readCount + bloomCount + wishDone;
+        const pct = Math.round((doneSteps / totalSteps) * 100);
+
+        const hubLettersBadge = document.getElementById('hubLettersBadge');
+        const hubBouquetBadge = document.getElementById('hubBouquetBadge');
+        const hubCakeBadge = document.getElementById('hubCakeBadge');
+        const lettersPill = document.getElementById('lettersProgressPill');
+        const bouquetPill = document.getElementById('bouquetProgressPill');
+        const pctText = document.getElementById('progressPercentText');
+        const barFill = document.getElementById('progressBarFill');
+        const summary = document.getElementById('progressSummaryText');
+
+        if (hubLettersBadge) hubLettersBadge.textContent = readCount + '/5 Read';
+        if (hubBouquetBadge) hubBouquetBadge.textContent = bloomCount + '/5 Bloomed';
+        if (hubCakeBadge) hubCakeBadge.textContent = state.candlesLit ? 'Candles Lit' : 'Wish Made ✓';
+        if (lettersPill) lettersPill.textContent = readCount + ' / 5 Letters Opened';
+        if (bouquetPill) bouquetPill.textContent = bloomCount + ' / 5 Blooms Highlighted';
+        if (pctText) pctText.textContent = pct + '%';
+        if (barFill) barFill.style.width = pct + '%';
+        if (summary) {
+          summary.textContent =
+            'Letters: ' + readCount + '/5 · Blooms: ' + bloomCount + '/5 · Cake Wish: ' + (wishDone ? 'Complete' : 'Pending');
+        }
+      }
+
+      // --- Modal Controls ---
+      function openLetterModal(index) {
+        if (index < 0 || index >= state.letters.length) return;
+        activeLetterIndex = index;
+        state.letters[index].read = true;
+        safeSaveState();
+
+        const letter = state.letters[index];
+        const modal = document.getElementById('letterModal');
+        const quarterEl = document.getElementById('modalLetterQuarter');
+        const titleInput = document.getElementById('letterTitleInput');
+        const bodyInput = document.getElementById('letterBodyInput');
+        const statusEl = document.getElementById('saveStatusText');
+        const badgeEl = document.getElementById('modalSealBadge');
+
+        if (quarterEl) quarterEl.textContent = letter.quarter + ' Locker Letter';
+        if (titleInput) titleInput.value = letter.title;
+        if (bodyInput) bodyInput.value = letter.body;
+        if (statusEl) statusEl.textContent = 'Opened & saved locally';
+        if (badgeEl) {
+          badgeEl.style.animation = 'none';
+          void badgeEl.offsetWidth;
+          badgeEl.style.animation = 'sealPop 0.36s ease';
+          badgeEl.textContent = '🏀 ' + letter.quarter + ' Wax Seal Broken';
+        }
+
+        if (modal) modal.classList.remove('hidden');
+        renderLetters();
+        renderProgress();
+      }
+
+      function closeLetterModal() {
+        const modal = document.getElementById('letterModal');
+        if (modal) modal.classList.add('hidden');
+        activeLetterIndex = -1;
+      }
+
+      function saveActiveLetter() {
+        if (activeLetterIndex < 0 || activeLetterIndex >= state.letters.length) return;
+        const titleInput = document.getElementById('letterTitleInput');
+        const bodyInput = document.getElementById('letterBodyInput');
+        const statusEl = document.getElementById('saveStatusText');
+
+        const nextTitle = titleInput ? titleInput.value.trim() : '';
+        const nextBody = bodyInput ? bodyInput.value : '';
+
+        state.letters[activeLetterIndex].title = nextTitle || DEFAULT_LETTERS[activeLetterIndex].title;
+        state.letters[activeLetterIndex].body = nextBody;
+        state.letters[activeLetterIndex].read = true;
+
+        safeSaveState();
+        renderLetters();
+        renderProgress();
+
+        if (statusEl) statusEl.textContent = 'Saved ✓';
+        showToast('Saved ' + state.letters[activeLetterIndex].quarter + ' letter for Nino!');
+      }
+
+      // --- Event Delegation ---
+      document.addEventListener('click', function (event) {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const navTarget = target.closest('[data-view]');
+        if (navTarget) {
+          const viewName = navTarget.getAttribute('data-view');
+          if (viewName) setView(viewName);
+          return;
+        }
+
+        const letterCard = target.closest('[data-letter-index]');
+        if (letterCard) {
+          const idx = Number(letterCard.getAttribute('data-letter-index'));
+          openLetterModal(idx);
+          return;
+        }
+
+        const flowerNode = target.closest('[data-flower]');
+        if (flowerNode) {
+          const idx = Number(flowerNode.getAttribute('data-flower'));
+          if (idx >= 0 && idx < FLOWER_NOTES.length) {
+            state.bloomed[idx] = true;
+            safeSaveState();
+            renderBouquet();
+            renderProgress();
+            const note = FLOWER_NOTES[idx];
+            const tagEl = document.getElementById('flowerNoteTag');
+            const titleEl = document.getElementById('flowerNoteTitle');
+            const bodyEl = document.getElementById('flowerNoteBody');
+            if (tagEl) tagEl.textContent = note.tag;
+            if (titleEl) titleEl.textContent = note.title;
+            if (bodyEl) bodyEl.textContent = note.body;
+          }
+        }
+      });
+
+      const openLockerBtn = document.getElementById('openLockerBtn');
+      if (openLockerBtn) {
+        openLockerBtn.addEventListener('click', function () {
+          launchConfetti(45);
+          setView('hub');
+        });
+      }
+
+      const bloomAllBtn = document.getElementById('bloomAllBtn');
+      if (bloomAllBtn) {
+        bloomAllBtn.addEventListener('click', function () {
+          state.bloomed = [true, true, true, true, true];
+          safeSaveState();
+          renderBouquet();
+          renderProgress();
+          launchConfetti(35);
+          showToast('All 5 courtside flowers bloomed!');
+        });
+      }
+
+      const candleToggleBtn = document.getElementById('candleToggleBtn');
+      if (candleToggleBtn) {
+        candleToggleBtn.addEventListener('click', function () {
+          state.candlesLit = !state.candlesLit;
+          safeSaveState();
+          renderCake();
+          renderProgress();
+          if (!state.candlesLit) {
+            launchConfetti(110);
+            showToast('Swish! Wish made for Nino Crusio!');
+          } else {
+            showToast('Candles relit for another round!');
+          }
+        });
+      }
+
+      const saveLetterBtn = document.getElementById('saveLetterBtn');
+      if (saveLetterBtn) saveLetterBtn.addEventListener('click', saveActiveLetter);
+
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeLetterModal);
+
+      const letterModal = document.getElementById('letterModal');
+      if (letterModal) {
+        letterModal.addEventListener('click', function (event) {
+          if (event.target === letterModal) closeLetterModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeLetterModal();
+      });
+
+      const resetGameBtn = document.getElementById('resetGameBtn');
+      if (resetGameBtn) {
+        resetGameBtn.addEventListener('click', function () {
+          state = {
+            view: 'home',
+            letters: cloneDefaults(),
+            bloomed: [false, false, false, false, false],
+            candlesLit: true
+          };
+          safeSaveState();
+          closeLetterModal();
+          renderLetters();
+          renderBouquet();
+          renderCake();
+          renderProgress();
+          setView('home');
+          showToast('New game ready — all progress reset.');
+        });
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Initial render
+      resizeCanvas();
+      renderLetters();
+      renderBouquet();
+      renderCake();
+      renderProgress();
+      setView(state.view);
+    })();
+  </script>
+</body>
+</html>
